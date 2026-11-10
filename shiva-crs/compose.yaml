@@ -1,0 +1,24 @@
+services:
+  shiva-crs:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: shiva-crs:latest
+    container_name: shiva-crs
+    volumes:
+      - ${OSS_CRS_DIR:-../.oss-crs-dir}:/artifacts
+      # Optional: mount patches or config for easy editing
+      - ./patches:/opt/shiva-crs/patches:ro
+    environment:
+      - CRS_WORKDIR=/workdir
+      - TARGET_BINARY=/workdir/target/binary
+      - SHIVA_INTERP=/lib/shiva
+    working_dir: /opt/shiva-crs
+    restart: "no"
+    networks:
+      - crs-net
+
+networks:
+  crs-net:
+    name: oss-crs-network
+    external: true   # join the network created by the main OSS-CRS compose
