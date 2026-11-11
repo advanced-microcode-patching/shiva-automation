@@ -14,6 +14,8 @@
 #define SHIVA_CRS_GET_BUILD_ARTIFACTS "libCRS download-build-output " \
 				      "asan/build /opt/shiva-crs/build-artifacts"
 
+#define SHIVA_CRS_PATCH_SEARCH_PATH "/opt/shiva-crs/patches"
+
 bool shiva_crs_run_command(char *fmt, ...)
 {
 	FILE *pd;
@@ -64,9 +66,7 @@ char * shiva_crs_get_binary_path(void)
 int main(int argc, char **argv)
 {
 	bool res;
-	const char *bin_name;
-
-	assert(bin_name != NULL);
+	const char *bin_path;
 
 	/*
 	 * Fetch the POV's for the harness
@@ -88,9 +88,20 @@ int main(int argc, char **argv)
 		exit(EXIT_FAILURE);
 	}
 
-	bin_name = shiva_crs_get_binary_path();
-	if (bin_name == NULL) {
+	bin_path = shiva_crs_get_binary_path();
+	if (bin_path == NULL) {
 		fprintf(stderr, "shiva_crs_get_binary_path() failed. Did we get the build artifacts?\n");
 		exit(EXIT_FAILURE);
 	}
+
+	/*
+	 * Prelink the binary with the Shiva prelinker. This does 2 things:
+	 * 1. Installs the patch meta-data into the binary (i.e. patch search path and basename)
+	 * 2. Sets /lib/shiva as the ELF interpreter for the binary.
+	 * 3. Performs control flow analysis and stores the results in .shiva.xref and .shiva.branch
+	 */
+	res = shiva_crs_run_command("shiva-ld -i /lib/shiva -s %s -p %s -e %s -o %s",
+	    SHIVA_CRS_PATCH_SEARCH_PATH, patch_basename, bin_path, bin_path);
+
 }
+
