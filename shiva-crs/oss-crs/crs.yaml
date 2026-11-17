@@ -1,0 +1,31 @@
+name: shiva-crs
+version: "0.1.0"
+type:
+  - bug-fixing
+docker_registry: local
+
+prepare_phase:
+  hcl: oss-crs/build.hcl
+
+target_build_phase:
+  - name: build
+    dockerfile: Runner.Dockerfile
+    outputs:
+      - build
+
+crs_run_phase:
+  runner:
+    dockerfile: Runner.Dockerfile
+
+required_inputs:
+  - pov
+
+supported_target:
+  mode:
+    - full
+  language:
+    - c
+  sanitizer:
+    - address
+  architecture:
+    - x86_64

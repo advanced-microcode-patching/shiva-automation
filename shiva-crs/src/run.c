@@ -16,6 +16,9 @@
 
 #define SHIVA_CRS_PATCH_SEARCH_PATH "/opt/shiva-crs/patches"
 
+#define SHIVA_CRS_POV_PATH "/opt/shiva-crs/pov"
+#define SHIVA_CRS_POV_RESPONSE_PATH "/opt/shiva-crs/pov.log"
+
 bool shiva_crs_run_command(char *fmt, ...)
 {
 	FILE *pd;
@@ -66,7 +69,7 @@ char * shiva_crs_get_binary_path(void)
 int main(int argc, char **argv)
 {
 	bool res;
-	const char *bin_path;
+	const char *bin_path, *bin_name;
 	FILE *fp;
 
 	fp = fopen("/opt/shiva-crs/log/shiva-crs-run.txt", "a+");
@@ -108,12 +111,27 @@ int main(int argc, char **argv)
 	 * 2. Sets /lib/shiva as the ELF interpreter for the binary.
 	 * 3. Performs control flow analysis and stores the results in .shiva.xref and .shiva.branch
 	 */
+	char *patch_basename = "patch.o";
+
 	res = shiva_crs_run_command("shiva-ld -i /lib/shiva -s %s -p %s -e %s -o %s",
 	    SHIVA_CRS_PATCH_SEARCH_PATH, patch_basename, bin_path, bin_path);
 	if (res == false) {
 		fprintf(fp, "Failed to prelink %s with shiva-ld\n", bin_path);
 		exit(EXIT_FAILURE);
 	}
+	
+	bin_name = strrchr(bin_path, '/');
+	assert(bin_name != NULL);
+	bin_name += 1;
+
+	/*
+	 * Run the POV with the patch
+	 */
+	res = shiva_crs_run_command("libCRS run-pov %s %s --harness %s",
+	    SHIVA_CRS_POV_PATH, SHIVA_CRS_POV_RESPONSE_PATH, bin_name);
+	if (res == false) {
+		fprintf(fp, "Failed to run POV with patch, exiting\n");
+		exit(EXIT_FAILURE);
+	}
 
 }
-

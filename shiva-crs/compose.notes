@@ -1,0 +1,4 @@
+1. OSS_CRS_NETWORK is an environment variable that must be exported
+before the compose file runs.
+
+

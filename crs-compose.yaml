@@ -1,0 +1,12 @@
+run_env: local
+docker_registry: local
+
+oss_crs_infra:
+  cpuset: "0-1"
+  memory: "4G"
+
+shiva-crs:
+  source:
+    local_path: /home/elfmaster/git/shiva-automation/shiva-crs
+  cpuset: "2-7"
+  memory: "8G"

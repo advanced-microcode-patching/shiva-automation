@@ -1,4 +1,4 @@
 [submodule "shiva"]
-	path = shiva
+	path = shiva-crs/shiva/shiva
 	url = git@github.com:advanced-microcode-patching/shiva
 	branch = x86_64_port

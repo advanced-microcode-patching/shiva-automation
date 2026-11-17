@@ -20,5 +20,5 @@ services:
 
 networks:
   crs-net:
-    name: oss-crs-network
+    name: ${OSS_CRS_NETWORK}
     external: true   # join the network created by the main OSS-CRS compose
