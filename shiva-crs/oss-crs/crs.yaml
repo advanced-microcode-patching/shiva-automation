@@ -9,7 +9,7 @@ prepare_phase:
 
 target_build_phase:
   - name: build
-    dockerfile: Runner.Dockerfile
+    dockerfile: Builder.Dockerfile
     outputs:
       - build
 

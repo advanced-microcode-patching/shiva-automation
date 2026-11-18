@@ -12,7 +12,7 @@
 
 #define SHIVA_CRS_FETCH_POV "libCRS fetch pov /opt/shiva-crs/pov"
 #define SHIVA_CRS_GET_BUILD_ARTIFACTS "libCRS download-build-output " \
-				      "asan/build /opt/shiva-crs/build-artifacts"
+				      "build /opt/shiva-crs/build-artifacts"
 
 #define SHIVA_CRS_PATCH_SEARCH_PATH "/opt/shiva-crs/patches"
 

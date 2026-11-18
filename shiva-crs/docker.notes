@@ -1,0 +1,10 @@
+# Dockerfile definitions
+
+Dockerfile: Build the base CRS image (no libCRS required)
+
+Builder.Dockerfile: Compile and package the target, submit outputs with libCRS
+submit-build-output
+
+Runner.Dockerfile: Run the CRS logic ./run to download the build output and
+process the PoV
+
