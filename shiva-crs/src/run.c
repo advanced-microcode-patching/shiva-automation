@@ -34,7 +34,10 @@ bool shiva_crs_run_command(char **out, size_t *out_len, char *fmt, ...)
 	size_t used = 0;
 	size_t slen;
 
-	*out = NULL;
+	if (out != NULL) 
+		*out = NULL;
+	if (out_len) 
+		*out_len = 0;
 
 	va_start(va, fmt);
 	vsnprintf(cmd, PATH_MAX, fmt, va);
@@ -43,7 +46,7 @@ bool shiva_crs_run_command(char **out, size_t *out_len, char *fmt, ...)
 	pd = popen(cmd, "r");
         if (pd == NULL) {
                 perror("popen");
-                exit(EXIT_FAILURE);
+                return false;
         }
 
 	data = malloc(MAX_PDATA_LEN);
@@ -66,14 +69,18 @@ bool shiva_crs_run_command(char **out, size_t *out_len, char *fmt, ...)
 			data = tmp;
 		}
 		memcpy(&data[used], buf, slen);
-		used += strlen(buf);
+		used += slen;
+		data[used] = '\0';
                 fprintf(stdout, "%s", buf);
 	}
         fflush(stdout);
 	pclose(pd);
 
-	*out_len = used;
-	*out = data;
+	if (out_len)
+		*out_len = used;
+	if (out)
+		*out = data;
+
 	return true;
 }
 char * shiva_crs_get_binary_path(void)
@@ -162,9 +169,11 @@ int main(int argc, char **argv)
 	/*
 	 * Test the POV with the patch
 	 */
+	system("mkdir -p /opt/shiva-crs/pov-response");
+
 	res = shiva_crs_run_command(&output, &output_len,
-	    "libCRS run-pov /OSS_CRS_SHARED_DIR/crashme.img %s --harness %s",
-	    SHIVA_CRS_POV_RESPONSE_PATH, bin_name);
+	    "libCRS run-pov /opt/shiva-crs/pov/poc.bin /opt/shiva-crs/pov-response --harness %s",
+	    bin_name);
 	if (res == false) {
 		fprintf(fp, "Failed to run POV with patch, exiting\n");
 		exit(EXIT_FAILURE);
