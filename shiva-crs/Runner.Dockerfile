@@ -21,6 +21,6 @@ COPY patches /opt/shiva-crs/patches
 #RUN mkdir -p /opt/shiva-crs/log
 
 WORKDIR /opt/shiva-crs
-#CMD ["/opt/shiva-crs/run"]
-CMD ["bash", "-c", "/opt/shiva-crs/run; sleep infinity"]
+CMD ["/opt/shiva-crs/run"]
+# for DEBUG CMD ["bash", "-c", "/opt/shiva-crs/run; sleep infinity"]
 

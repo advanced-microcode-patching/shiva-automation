@@ -78,6 +78,7 @@ bool shiva_crs_run_command(char **out, size_t *out_len, char *fmt, ...)
         fflush(stdout);
 	pclose(pd);
 
+	printf("used: %d\n", used);
 	if (out_len)
 		*out_len = used;
 	if (out)
@@ -106,6 +107,7 @@ char * shiva_crs_get_binary_path(void)
 
 int main(int argc, char **argv)
 {
+	int i;
 	bool res;
 	const char *bin_path, *bin_name;
 	FILE *fp;
@@ -192,6 +194,12 @@ int main(int argc, char **argv)
 		exit(EXIT_FAILURE);
 	}
 
+	printf("Output of patched harness is %d bytes\n", output_len);
+	for (i = 0; i < output_len; i++) {
+		printf("%c", output[i]);
+	}
+	printf("\n");
+	fflush(stdout);
 
 	fclose(fp);
 	exit(EXIT_SUCCESS);
