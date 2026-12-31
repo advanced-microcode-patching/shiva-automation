@@ -16,7 +16,7 @@ COPY shiva/build/shiva /lib/shiva
 COPY src/run.c /opt/shiva-crs/src/run.c
 RUN gcc -O2 /opt/shiva-crs/src/run.c -o /opt/shiva-crs/run
 COPY patches /opt/shiva-crs/patches
-RUN mkdir -p /opt/shiva-crs/log
+#RUN mkdir -p /opt/shiva-crs/log
 
 WORKDIR /opt/shiva-crs
 CMD ["/opt/shiva-crs/run"]

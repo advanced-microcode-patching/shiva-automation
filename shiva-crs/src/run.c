@@ -112,6 +112,8 @@ int main(int argc, char **argv)
 	char *output; // piped command output is stored here, from libcrs executed tools
 	size_t output_len; // length in bytes of piped command output. Used to analyze Sanitizer report.
 
+	fprintf(stdout, "Running shiva-crs ./run prog\n");
+
 	res = shiva_crs_run_command(NULL, NULL, SHIVA_CRS_ENABLE_LOGGING);
 	if (res == false) {
 		fprintf(stderr, "failed to enable libCRS logging\n");
