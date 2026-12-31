@@ -6,7 +6,7 @@
  * (jump-table entry 7 → 0x15962c).
  * Replaces the original log printf entirely.
  */
-SHIVA_T_SPLICE_FUNCTION(fn, 0x15962c, 0x159633)
+SHIVA_T_SPLICE_FUNCTION(fn, 0x158f50, 0x158f53)
 {
     size_t dgram_len;
 

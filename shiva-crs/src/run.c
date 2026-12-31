@@ -19,6 +19,8 @@
 #define SHIVA_CRS_POV_PATH "/opt/shiva-crs/pov"
 #define SHIVA_CRS_POV_RESPONSE_PATH "/opt/shiva-crs/pov.log"
 
+#define SHIVA_CRS_ENABLE_LOGGING "libCRS register-log-dir /opt/shiva-crs/log"
+
 #define MAX_PDATA_LEN 8192 * 10
 
 /*
@@ -110,6 +112,12 @@ int main(int argc, char **argv)
 	char *output; // piped command output is stored here, from libcrs executed tools
 	size_t output_len; // length in bytes of piped command output. Used to analyze Sanitizer report.
 
+	res = shiva_crs_run_command(NULL, NULL, SHIVA_CRS_ENABLE_LOGGING);
+	if (res == false) {
+		fprintf(stderr, "failed to enable libCRS logging\n");
+		exit(EXIT_FAILURE);
+	}
+
 	fp = fopen("/opt/shiva-crs/log/shiva-crs-run.txt", "a+");
 	if (fp == NULL) {
 		perror("fopen");
@@ -125,6 +133,8 @@ int main(int argc, char **argv)
 		exit(EXIT_FAILURE);
 	}
 	fprintf(fp, "Successfully fetched POV artifacts\n");
+	fflush(fp);
+
 	/*
 	 * Fetch the build artifacts so we can get the binary path
 	 */
@@ -136,6 +146,7 @@ int main(int argc, char **argv)
 	}
 
 	fprintf(fp, "Successfully fetched BUILD artifacts\n");
+	fflush(fp);
 
 	bin_path = shiva_crs_get_binary_path();
 	if (bin_path == NULL) {
@@ -178,6 +189,7 @@ int main(int argc, char **argv)
 		fprintf(fp, "Failed to run POV with patch, exiting\n");
 		exit(EXIT_FAILURE);
 	}
+
 
 	fclose(fp);
 	exit(EXIT_SUCCESS);
